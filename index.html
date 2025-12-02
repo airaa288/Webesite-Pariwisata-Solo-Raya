@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pesona Solo Raya</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Pesona Solo Raya</h1>
+    <nav>
+      <a href="index.html" class="aktif">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="favorite.html">Favorite</a>
+
+      
+      <div id="notif-fav" class="notif-fav hidden"></div>
+    </nav>
+  </header>
+
+  <!-- ======================================== -->
+  <!-- ============= HERO SECTION ============= -->
+  <!-- ======================================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Selamat Datang di Pesona Solo Raya</h1>
+      <p>Menjelajahi keindahan budaya, alam, dan sejarah Kota Solo.</p>
+    </div>
+  </section>
+
+  <!-- ===== QUOTES ===== -->
+  <section id="quote">
+    <p class="quote-text">“Solo bukan sekadar kota, tapi cerita yang selalu mengajak pulang”</p>
+  </section>
+
+  <!-- ===== ISI HALAMAN BERANDA ===== -->
+  <div class="about-container">
+    <h2>Tentang Kota Solo Raya</h2>
+
+    <p>
+     Solo adalah kota yang menyimpan kehangatan budaya yang hidup, sejarah yang terjaga, 
+     dan suasana yang selalu membuat siapapun betah berlama-lama.
+     Di sini, tradisi Jawa berpadu lembut dengan kehidupan modern yang penuh warna.
+    </p>
+
+    <p>
+      Setiap sudutnya memiliki cerita bangunan bersejarah, kuliner khas, seni, alam, 
+      hingga tempat-tempat yang menawarkan pengalaman yang tak terlupakan.
+      Solo bukan hanya kota untuk dikunjungi, tetapi untuk dirasakan.
+    </p>
+
+    <p>
+      Melalui website ini, kamu diajak menjelajahi pesona Solo Raya.
+      Temukan destinasi wisata terbaik, spot foto cantik, dan keindahan yang menunggu kamu di setiap langkah.
+    </p>
+
+    <p style="margin-top: 25px; font-weight: bold; text-align: center;">
+      Yuk mulai perjalananmu menjelajahi keindahan Solo Raya !
+    </p>
+
+    <div style="text-align: center; margin-top: 10px;">
+      <a href="tentang.html" class="btn-wisata">Lihat Wisata Solo Raya</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; Almira Lintang Calista XI RPL 1</p>
+  </footer>
+
+
+  <!-- ===================================== -->
+  <!-- ==========  MODAL LOGIN  ============ -->
+  <!-- ===================================== -->
+  <div id="loginModal" class="login-modal hidden">
+    <div class="login-box">
+      <button class="login-close" id="closeLogin">&times;</button>
+
+      <h2>Login</h2>
+      <p class="login-desc">Masukkan nama & password untuk menambahkan favorite.</p>
+
+      <input type="text" id="loginUsername" placeholder="Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+
+      <button id="loginBtn" class="login-submit">Login</button>
+    </div>
+  </div>
+
+  
+  <div id="loginNotif" class="login-notif hidden">
+    Selamat bergabung di website Pesona Solo Raya. Nikmati keindahan setiap sudut kota Solo!
+  </div>
+
+  
+  <script src="js/main.js"></script>
+
+  
+  <style>
+    .hidden {
+      display: none !important;
+    }
+  </style>
+
+</body>
+</html>

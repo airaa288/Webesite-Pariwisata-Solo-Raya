@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Tentang - Pesona Solo Raya</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Pesona Solo Raya</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html" class="aktif">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="favorite.html">Favorite</a>
+
+      
+      <div id="notif-fav" class="notif-fav hidden"></div>
+
+      
+      <div id="auth-space"></div>
+    </nav>
+  </header>
+
+  <section id="pencarian">
+    <input type="text" id="search" placeholder="Cari tempat wisata di Solo ...">
+  </section>
+
+  <section id="kategori">
+    <button class="kategori-btn aktif">Semua</button>
+    <button class="kategori-btn">Sejarah & Budaya</button>
+    <button class="kategori-btn">Edukasi & Modern</button>
+    <button class="kategori-btn">Alam & Rekreasi</button>
+  </section>
+
+  <main id="wisata-container"></main>
+
+  <footer>
+    <p>&copy; Almira Lintang Calista XI RPL 1</p>
+  </footer>
+
+
+  <div id="loginModal" class="login-modal hidden">
+    <div class="login-box">
+      <button class="login-close" id="closeLogin">&times;</button>
+
+      <h2>Login</h2>
+      <p class="login-desc">Masukkan nama & password untuk menambahkan favorite.</p>
+
+      <input type="text" id="loginUsername" placeholder="Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+
+      <button id="loginBtn" class="login-submit">Login</button>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI LOGIN -->
+  <div id="loginNotif" class="login-notif hidden">
+    Selamat bergabung di website Pesona Solo Raya. Nikmati keindahan setiap sudut kota Solo!
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close-btn">&times;</span>
+      <img id="modalImg" src="" alt="" class="modal-img">
+      <h2 id="modalNama"></h2>
+      <p id="modalLokasi"></p>
+      <p id="modalDesk"></p>
+      <img id="modalImg2" src="" alt="" class="modal-img2">
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+  
+  document.addEventListener("click", function(e) {
+    const fav = e.target.closest(".fav");
+    if (!fav) return;  
+
+    const nama = fav.dataset.nama;
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    
+    const userLogin = localStorage.getItem("userLogin");
+    if (!userLogin) return;
+
+    
+    if (!favorites.includes(nama)) {
+      favorites.push(nama);
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+
+      
+      const box = document.createElement("div");
+      box.className = "notif-fav show";
+      box.innerText = `✅️ "${nama}" ditambahkan ke favorite`;
+      document.body.appendChild(box);
+
+      setTimeout(() => {
+        box.classList.remove("show");
+        setTimeout(() => box.remove(), 300);
+      }, 1700);
+
+    } 
+    
+    else {
+      favorites = favorites.filter(i => i !== nama);
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+
+      
+      const box = document.createElement("div");
+      box.className = "notif-fav show";
+      box.innerText = `❌ "${nama}" dihapus dari favorite`;
+      document.body.appendChild(box);
+
+      setTimeout(() => {
+        box.classList.remove("show");
+        setTimeout(() => box.remove(), 300);
+      }, 1700);
+    }
+
+  });
+
+});
+</script>
+
+<script>
+document.addEventListener("click", function(e) {
+  const card = e.target.closest(".wisata-card");
+  if (card) {
+    const nama = card.dataset.nama;
+    const lokasi = card.dataset.lokasi;
+    const desk = card.dataset.deskripsi;
+    const img1 = card.dataset.img1;
+    const img2 = card.dataset.img2;
+
+    document.getElementById("modalNama").innerText = nama;
+    document.getElementById("modalLokasi").innerText = lokasi;
+    document.getElementById("modalDesk").innerText = desk;
+
+    document.getElementById("modalImg").src = img1;
+    document.getElementById("modalImg2").src = img2;
+
+    document.getElementById("modal").classList.remove("hidden");
+  }
+});
+
+
+document.getElementById("closeModal").addEventListener("click", function() {
+  document.getElementById("modal").classList.add("hidden");
+});
+
+
+document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target.id === "modal") {
+    document.getElementById("modal").classList.add("hidden");
+  }
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorite Anda - Pesona Solo Raya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <h1>Pesona Solo Raya</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="favorite.html" class="aktif">Favorite</a>
+      <a href="kontak.html">Kontak</a>
+      <div id="auth-space"></div>
+    </nav>
+  </header>
+
+  <!-- ================= JUDUL HALAMAN ================= -->
+  <section style="text-align:center; margin-top: 30px;">
+    <h2 style="color:#4E2E15;">Daftar Tempat Wisata Favorite Anda</h2>
+    <p style="color:#6F4E37; font-size:14px; margin-top:5px;">
+      Semua tempat yang kamu simpan dari halaman wisata akan muncul di sini.
+    </p>
+  </section>
+
+  <!-- ================= LIST FAVORITE ================= -->
+  <main id="favorite-container" style="max-width:900px; margin:20px auto;"></main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>&copy; Almira Lintang Calista XI RPL 1</p>
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- CEK LOGIN & TAMPILKAN FAVORITE -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const userLogin = localStorage.getItem("userLogin");
+
+      if (!userLogin) {
+        alert("Silakan login terlebih dahulu untuk melihat favorite.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      if (typeof renderFavoritePage === "function") {
+        renderFavoritePage();
+      }
+    });
+  </script>
+
+</body>
+</html>

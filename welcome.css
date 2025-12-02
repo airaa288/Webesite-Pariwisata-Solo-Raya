@@ -1,0 +1,111 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+    STYLE BODY (Background, font, layout)
+   - Mengatur font utama
+   - Mengatur konten di tengah secara horizontal & vertikal
+   - Memberi background 
+   - Menyembunyikan overflow agar animasi awan tidak keluar layar
+   ============================================================ */
+body {
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+ 
+  background: linear-gradient(to bottom right, #ffe2c6, #f3c89b);
+  overflow: hidden;
+  position: relative;
+}
+
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  filter: blur(23px);
+  animation: awanGerak 55s linear infinite;
+  z-index: 0;
+}
+
+
+.cloud1 { width: 300px; height: 100px; top: 50px; left: -200px; }
+.cloud2 { width: 260px; height: 90px; top: 130px; left: 110vw; }
+.cloud3 { width: 240px; height: 85px; top: 190px; left: -250px; }
+.cloud4 { width: 290px; height: 100px; top: 80px; left: 110vw; }
+
+
+@keyframes awanGerak {
+  from { transform: translateX(0); }
+  to { transform: translateX(-150vw); }
+}
+
+/* ===============================
+    KOTAK SAMBUTAN (Card welcome)
+   ===============================*/
+.welcome-container {
+  position: relative;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.93);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 400px;
+  animation: fadeIn 1.2s ease;
+  z-index: 2;
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #6a4021;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  margin-bottom: 20px;
+}
+
+/* ===============
+    TEKS WELCOME
+   ===============*/
+h1 {
+  color: #6a4021;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #4a3b28;
+  margin-bottom: 25px;
+}
+
+/* =============
+    TOMBOL MASUK
+   ============= */
+.btn-masuk {
+  background: #6a4021;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+.btn-masuk:hover {
+  background: #4b2e18;
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}

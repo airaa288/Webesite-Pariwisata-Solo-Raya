@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Kontak - Pesona Solo Raya</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .alert {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 6px;
+      font-weight: bold;
+      text-align: center;
+      transition: opacity 0.5s ease;
+    }
+    .alert.tampil {
+      display: block;
+      opacity: 1;
+    }
+  </style>
+
+  <style>
+    html { overflow-y: scroll; }
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+    <h1>Pesona Solo Raya</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html" class="aktif">Kontak</a>
+      <a href="favorite.html">Favorite</a>
+
+      <div id="notif-fav" class="notif-fav hidden"></div>
+
+      
+      <div id="auth-space"></div>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Kritik & Saran</h2>
+
+    <form id="form-kontak">
+
+      <label>Nama</label>
+      <input type="text" id="nama" required>
+
+      <label>Email</label>
+      <input type="email" id="email" required>
+
+      <label>Pesan</label>
+      <textarea id="pesan" rows="5" required></textarea>
+
+      <button type="submit">Kirim</button>
+
+      <div class="alert" id="alert-sukses">
+        Terima kasih sudah mengirimkan saran atau pesanmu! 🌷
+      </div>
+
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; Almira Lintang Calista XI RPL 1</p>
+  </footer>
+
+  <div id="loginModal" class="login-modal hidden">
+    <div class="login-box">
+      <button class="login-close" id="closeLogin">&times;</button>
+
+      <h2>Login</h2>
+      <p class="login-desc">Masukkan nama & password untuk menambahkan favorite.</p>
+
+      <input type="text" id="loginUsername" placeholder="Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+
+      <button id="loginBtn" class="login-submit">Login</button>
+    </div>
+  </div>
+
+  <div id="loginNotif" class="login-notif hidden">
+    Selamat bergabung di website Pesona Solo Raya. Nikmati keindahan setiap sudut kota Solo!
+  </div>
+
+  <script>
+    const form = document.getElementById("form-kontak");
+    const alertBox = document.getElementById("alert-sukses");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value;
+      const email = document.getElementById("email").value;
+      const pesan = document.getElementById("pesan").value;
+
+      sessionStorage.setItem("nama", nama);
+      sessionStorage.setItem("email", email);
+      sessionStorage.setItem("pesan", pesan);
+
+      alertBox.classList.add("tampil");
+
+      setTimeout(() => {
+        alertBox.classList.remove("tampil");
+      }, 3000);
+
+      form.reset();
+    });
+  </script>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>
